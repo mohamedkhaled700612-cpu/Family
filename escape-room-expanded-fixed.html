@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>كنز البيت المقفول 🔐</title>
+<style>
+:root{--bg:#14122b;--card:#211e45;--bd:#38336e;--txt:#f4f1ff;--mut:#b9b3e6;--acc:#ffd34e;--accT:#14122b;--ok:#4cd98a;--bad:#ffb86b;--in:#14122b}
+body.night{--bg:#050507;--card:#0d0d12;--bd:#23232c;--txt:#a8a49a;--mut:#6f6b62;--acc:#b8893a;--accT:#050507;--ok:#3d9d6a;--bad:#b3763a;--in:#050507}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;line-height:1.6}
+body.night{filter:brightness(.85)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:27px;margin:6px 0;text-align:center}
+h2{font-size:20px;margin:6px 0}h3{margin:10px 0 4px}
+.sub{text-align:center;color:var(--mut);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:12px 0}
+button{font:inherit;border:0;border-radius:12px;padding:12px 14px;font-weight:700;cursor:pointer;color:var(--accT);background:var(--acc)}
+button.sec{background:var(--bd);color:var(--txt)}
+button.big{width:100%;font-size:18px;padding:14px}
+button:disabled{opacity:.4}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;font-size:17px;padding:11px;border-radius:12px;border:2px solid var(--bd);background:var(--in);color:var(--txt);text-align:center;margin:3px 0}
+textarea{text-align:right;min-height:80px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.seg button{background:var(--bd);color:var(--txt)}.seg button.on{background:var(--acc);color:var(--accT)}
+.hide{display:none!important}
+.top{display:flex;justify-content:space-between;gap:8px}
+.top button{padding:6px 12px;font-size:14px}
+#timer{font-size:52px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;letter-spacing:2px;line-height:1.1}
+#timer.low{color:#ff6b6b}
+.stats{display:flex;justify-content:space-around;text-align:center;font-size:14px;color:var(--mut)}
+.stats b{display:block;font-size:20px;color:var(--txt)}
+.code{display:flex;gap:8px;justify-content:center;direction:ltr;margin:6px 0}
+.code span{width:50px;height:62px;border-radius:12px;background:var(--in);border:2px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:800;color:var(--mut)}
+.code span.open{border-color:var(--ok);color:var(--ok)}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.room{background:var(--in);border:2px solid var(--bd);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px;color:var(--txt);cursor:pointer}
+.room b{display:block;font-size:20px}
+.room.done{border-color:var(--ok);opacity:.75}.room.cur{outline:3px solid var(--acc)}
+.puz{white-space:pre-wrap;font-size:18px;background:var(--in);border-radius:12px;padding:12px;margin:8px 0;text-align:center}
+.msg{min-height:28px;text-align:center;font-weight:700;margin:6px 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.hint{background:var(--bd);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:15px}
+.roles{background:var(--bd);border-radius:10px;padding:6px 10px;font-size:14px;text-align:center}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700}
+.pcard{border:3px dashed #333;background:#fff;color:#111;border-radius:14px;padding:16px;margin:10px 0;text-align:center;page-break-inside:avoid}
+.pcard .n{font-size:14px;color:#555}.pcard .r{font-size:13px;color:#a33;margin:4px 0}
+.pcard .t{font-size:21px;white-space:pre-wrap;margin-top:6px}
+.hp{display:flex;gap:6px;align-items:center;margin:2px 0 14px}.hp label{white-space:nowrap;font-size:13px;color:var(--mut)}.hp input{font-size:14px;padding:7px}
+.win{text-align:center}.win .big2{font-size:64px}
+.tbl{width:100%;border-collapse:collapse}.tbl td{padding:4px 8px;border-bottom:1px solid var(--bd)}
+.note{font-size:14px;color:var(--mut)}
+.story{font-size:18px;line-height:1.9;text-align:center}
+#printonly{display:none}
+.rolebox{display:grid;grid-template-columns:1fr;gap:6px;margin:6px 0}
+.rolebox div{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;font-size:14px}
+.rolebox b{color:var(--acc)}
+select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--bd);background:var(--in);color:var(--txt);width:100%}
+.bonus{border:2px dashed var(--acc);border-radius:12px;padding:10px;margin:10px 0}
+.svgbox{background:#f4f1ff;border-radius:12px;display:flex;justify-content:center;padding:6px;margin:8px 0}
+.mir{transform:scaleX(-1);font-size:40px;font-weight:800;text-align:center;margin:10px 0}
+.xw{direction:ltr;display:flex;flex-direction:column;gap:3px;align-items:center;margin:8px 0}
+.xw div{display:flex;gap:3px}.xw span{width:34px;height:34px;border:2px solid var(--bd);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.xw span.k{background:var(--acc);border-color:var(--acc)}
+.sheet{color:#111;page-break-before:always;font-size:15px;direction:rtl}.sheet h2{color:#111}.sheet table{border-collapse:collapse;width:100%}.sheet td,.sheet th{border:1px solid #888;padding:4px 6px;text-align:right}
+
+@media print{body{background:#fff;filter:none}.wrap>*:not(#printonly){display:none!important}#printonly{display:block}}
+</style>
+<style>
+.code span.open{animation:pop .5s;box-shadow:0 0 14px var(--ok)}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+#timer.low{animation:pls 1s infinite}@keyframes pls{50%{opacity:.5}}
+body{background:radial-gradient(circle at 50% 0,#2b2663,var(--bg) 60%)}.card{box-shadow:0 4px 18px #0005}button:active{transform:scale(.96)}
+.standrow{display:flex;justify-content:space-between;gap:8px;padding:7px 4px;border-bottom:1px solid var(--bd);font-size:14px}.standrow:first-child{color:var(--acc);font-weight:800}.netstate{font-size:13px;text-align:center;color:var(--mut);margin:6px 0}
+</style></head><body><div class="wrap">
+<section id="s1"><h1>🔐 كنز البيت المقفول</h1><div class="sub">نسخة الموبايلات: كل لاعب بيحل لغزه على موبايله</div>
+<div class="card"><h2>1) بياناتك</h2><input type="text" id="pname" maxlength="18" placeholder="اسم اللاعب" value="لاعب"><p class="note">أنشئ غرفة وابعث الكود لأصحابك، أو ادخل كود غرفة موجودة.</p><input type="number" id="cd" inputmode="numeric" placeholder="كود الغرفة من 4 أرقام"><div class="row"><button class="sec" id="bn">كود جديد 🎲</button><button class="big" id="createOnline">إنشاء غرفة أونلاين</button></div><button class="sec big" id="joinOnline">انضمام بالكود</button><div class="msg bad" id="netmsg"></div><div class="netstate">في حالة انقطاع الاتصال، احتفظ بكود الغرفة وسيحاول التطبيق إعادة الاتصال تلقائيًا.</div></div>
+<div class="card"><h2>2) عددكم ورقمك</h2><p class="note">عدد أعضاء الفريق من 2 إلى 5. كل لاعب يختار مقعدًا مختلفًا.</p><input type="number" id="np" min="2" max="5" value="5" inputmode="numeric"><select id="seat"></select></div>
+<div class="card" id="tournamentSetup"><h2>🏆 بطولة الفرق</h2><p class="note">أنشئ بطولة أو انضم إلى بطولة موجودة. كل فريق يحصل على غرفة مستقلة، وباقي أعضاء الفريق يدخلون بكود الغرفة.</p><input type="text" id="teamName" maxlength="24" placeholder="اسم فريقك"><input type="number" id="tCode" inputmode="numeric" placeholder="كود البطولة (للانضمام)"><div class="row"><button class="big" id="createTournament">إنشاء بطولة + فريقي</button><button class="sec" id="joinTournament">انضمام للبطولة + إنشاء فريقي</button></div><div class="msg" id="tStatus"></div><div class="note">بعد إنشاء الفريق سيظهر كود غرفة الفريق؛ شاركه مع أعضاء فريقك فقط.</div></div>
+<button class="sec big" id="go">لعب محلي على نفس الجهاز</button><div class="msg bad" id="e1"></div>
+<div class="card note">القواعد: كل واحد بيحل لغزه ويطلع له رقم سري، والأرقام بتتقال بصوت عالي. أول 3 ألغاز سلسلة مترابطة: حل كل لغز يدي الرقم اللازم لفك اللي بعده. آخر لغزين من بنك الألغاز القديم. في الآخر أي واحد يكتب الكود الكامل (الخمس أرقام بترتيب الألغاز). كل تلميح -3 دقايق، وكل غلطة -1 دقيقة.</div></section>
+<section id="sLobby" class="hide"><h1>غرفة اللعبة 🌐</h1><div class="card story"><div class="note">كود الغرفة</div><div id="roomCode" style="font-size:42px;font-weight:900;direction:ltr;letter-spacing:6px"></div><div id="roomPlayers"></div><div class="netstate" id="netstatus">الاتصال جاهز</div><div id="teamInfo" class="hint hide"></div><p class="note">ابعث كود الغرفة لأعضاء فريقك. كل لاعب يختار رقمًا مختلفًا قبل الانضمام.</p><div id="standings" class="card hide"><h3>🏆 ترتيب البطولة المباشر</h3><div id="standingsRows"></div></div><button class="big" id="hostStart">ابدأ اللعبة للجميع 🚀</button><div class="msg bad" id="lobbyMsg"></div><button class="sec" id="leaveRoom">خروج من الغرفة</button></div></section>
+<section id="s2" class="hide"><h1>جاهزين؟</h1><div class="card story" id="rd"></div><button class="big" id="st">ابدأوا كلكم مع بعض 🚀</button></section>
+<section id="s3" class="hide"><div class="netstate" id="gameNetStatus">الاتصال جاهز</div><div class="card"><div id="timer">00:00</div><div class="msg" id="tmsg"></div></div>
+<div class="card"><div style="text-align:center;font-weight:700">الأرقام اللي فتحتوها إنتم (الباقي من اللاعبين التانيين)</div><div class="code" id="cs"></div></div><div id="gameStandings" class="card hide"><h3>🏆 ترتيب الفرق</h3><div id="gameStandingsRows"></div></div>
+<div id="mine"></div>
+<div class="card"><h2>🚪 الصندوق</h2><p class="note">لما تجمعوا الأرقام الخمسة بترتيب الألغاز (1 إلى 5)، اكتبوها:</p><input type="text" id="fin" inputmode="numeric" placeholder="؟ ؟ ؟ ؟ ؟" autocomplete="off"><div class="msg" id="ff"></div><button class="big" id="bf">افتحوا الصندوق 🔓</button></div></section>
+<section id="s4" class="hide win"><div class="big2">🏆</div><h1>فتحتوا الكنز!</h1><div class="card"><div class="note">وقتكم</div><div id="wt" style="font-size:44px;font-weight:800;direction:ltr"></div><div class="note" id="wd"></div></div><div id="finalTournament" class="card hide"><h3>🏆 ترتيب البطولة</h3><div id="finalStandingsRows"></div></div><button class="big" id="again">لعبة جديدة 🔁</button></section>
+</div><script>
+// Firebase config copied from the Family-game web app (project check-fe852).
+const FIREBASE_CONFIG={apiKey:"AIzaSyD8Yewcm92LxoaiXWBP1SMqI3T6lO0vq2Y",authDomain:"check-fe852.firebaseapp.com",projectId:"check-fe852",storageBucket:"check-fe852.firebasestorage.app",messagingSenderId:"858901942259",appId:"1:858901942259:web:a2c70781d78e1123170c86"};
+const BON=120,HPEN=180,MPEN=60;
+const AB="ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+const $=id=>document.getElementById(id);
+const ROLES=[["المحقق 🕵️","يقرأ كل كارت بصوت عالي ويلاحظ الدلائل الصغيرة"],["الفاتحة 🔑","تدوّر على الكارت التالي وتفتح الصندوق في الآخر"],["الحاسبة 🧮","تحسب وتفك الشفرات وتجرب الأرقام"],["صاحبة الوقت ⏱️","تراقب الوقت والتلميحات وتكتب الإجابة في الموقع"]];
+let cfg={names:"",roleOf:["","","",""],ov:{},seen:{hard:[],easy:[]},g:null,games:0,C:6,K:3,W:2,D:4,custom:[],night:false,best:{},bestM:{},tmin:45};
+try{const o=JSON.parse(localStorage.getItem("escape.v3")||localStorage.getItem("escape.v2")||"{}");delete o.rooms;delete o.places;delete o.next;Object.assign(cfg,o)}catch(e){}
+function save(){try{localStorage.setItem("escape.v3",JSON.stringify(cfg))}catch(e){}}
+function shift(w,k){return [...w].map(c=>{const i=AB.indexOf(c);return i<0?c:AB[(i+k)%28]}).join("")}
+function atb(w){return [...w].map(c=>{const i=AB.indexOf(c);return i<0?c:AB[27-i]}).join("")}
+const ALPH=[...AB].map((c,i)=>c+(i+1)).join("  ");
+const MEL={
+ elise:[[659,.25],[622,.25],[659,.25],[622,.25],[659,.25],[494,.25],[587,.25],[523,.25],[440,.7]],
+ bday:[[262,.3],[262,.15],[294,.45],[262,.45],[349,.45],[330,.8],[262,.3],[262,.15],[294,.45],[262,.45],[392,.45],[349,.8]],
+ ode:[[330,.4],[330,.4],[349,.4],[392,.4],[392,.4],[349,.4],[330,.4],[294,.4],[262,.4],[262,.4],[294,.4],[330,.4],[330,.6],[294,.2],[294,.8]],
+ twinkle:[[262,.4],[262,.4],[392,.4],[392,.4],[440,.4],[440,.4],[392,.8],[349,.4],[349,.4],[330,.4],[330,.4],[294,.4],[294,.4],[262,.8]],
+ jingle:[[330,.25],[330,.25],[330,.5],[330,.25],[330,.25],[330,.5],[330,.25],[392,.25],[262,.35],[294,.15],[330,.8]]
+};
+const SV=(w,h,b)=>'<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">'+b+'</svg>';
+const KEY=SV(200,130,'<circle cx="45" cy="65" r="26" fill="none" stroke="#000" stroke-width="14"/><rect x="70" y="58" width="115" height="14" fill="#000"/><rect x="150" y="70" width="12" height="24" fill="#000"/><rect x="170" y="70" width="12" height="16" fill="#000"/>');
+const SCISS=SV(200,150,'<circle cx="40" cy="38" r="22" fill="none" stroke="#000" stroke-width="10"/><circle cx="40" cy="112" r="22" fill="none" stroke="#000" stroke-width="10"/><line x1="58" y1="48" x2="185" y2="96" stroke="#000" stroke-width="12" stroke-linecap="round"/><line x1="58" y1="102" x2="185" y2="54" stroke="#000" stroke-width="12" stroke-linecap="round"/>');
+const MUG=SV(200,150,'<rect x="30" y="35" width="95" height="90" rx="10" fill="#000"/><path d="M125 58 h22 a22 22 0 0 1 0 44 h-22" fill="none" stroke="#000" stroke-width="14"/>');
+const PENCIL=SV(200,150,'<polygon points="25,55 150,55 190,80 150,105 25,105" fill="#000"/>');
+const UMB=SV(200,150,'<path d="M20 80 a80 70 0 0 1 160 0 z" fill="#000"/><rect x="97" y="80" width="6" height="45" fill="#000"/><path d="M100 125 a12 12 0 0 1 -24 0" fill="none" stroke="#000" stroke-width="7"/>');
+const MIR=w=>'<div class="mir" style="color:#000">'+w+'</div>';
+const TY={riddle:"لغز كلمات",cipher:"شفرة",word:"كلمات",obj:"حاجات من البيت",count:"حساب",song:"أغنية",shadow:"ظل",mirror:"مراية",silent:"صمت (مايك)",camera:"كاميرا",act:"تمثيل",ink:"حبر سري",steam:"بخار على المراية",ice:"تلج",book:"كتاب",table:"تحت الترابيزة"};
+const GEN=[
+ {room:"الصالة (الكنبة)",place:"تحت مخدة الكنبة",find:"تحت حاجة بتقعدوا عليها في الصالة"},
+ {room:"المطبخ",place:"جوا درج المطبخ تحت الفوط",find:"جوا درج في المطبخ، تحت حاجة بتنشّفوا بيها"},
+ {room:"أوضة النوم",place:"تحت مخدة السرير",find:"تحت حاجة بتحطوا عليها راسكم وانتوا نايمين"},
+ {room:"المدخل",place:"جوا جيب جاكيت متعلّق قرب الباب (من غير تسلق)",find:"جوا جيب حاجة بتلبسوها وانتوا خارجين، متعلقة قرب الباب"},
+ {room:"السفرة",place:"تحت طبق أو سلة فاكهة على السفرة",find:"تحت حاجة بتتحط عليها الفاكهة أو الأكل على السفرة"},
+ {room:"أوضة المذاكرة",place:"جوا شنطة ضهر",find:"جوا شنطة بتتشال على الضهر"},
+ {room:"الصالة (الرف)",place:"ورا علبة أو برواز على رف واطي",find:"ورا حاجة على رف واطي في الصالة"}
+];
+/* ---------- puzzle bank ---------- */
+const BANK=[
+/* ===== hard ===== */
+{id:"h-comb",lv:"hard",ty:"riddle",t:"فيّا أسنان كتير ومبعضش، وبتسرّحوا بيا شعركم.\nاعدّوا حروف اسمي (من غير ال التعريف)، اضربوها في 2 وضيفوا 2.\nإجابتكم رقم.",a:["8"],h:["الحاجة دي بتسرّحوا بيها الشعر","اسمها 3 حروف، أولها م وآخرها ط"]},
+{id:"h-sponge",lv:"hard",ty:"riddle",t:"أنا مليان ثقوب، ومع كده بشيل ميّة كتير.\nبتغسلوا بيا الأطباق.\nأنا إيه؟",a:["اسفنجه","سفنجه","اسفنجة","ليفه"],h:["موجودة جنب حوض المطبخ","أول حرف: ا"]},
+{id:"h-hole",lv:"hard",ty:"riddle",t:"كل ما تاخدوا مني أكتر، بكبر أكتر.\nأنا إيه؟",a:["حفره","حفرة","الحفره"],h:["بتتعمل في الأرض","أول حرف: ح"]},
+{id:"h-piano",lv:"hard",ty:"riddle",t:"ليا مفاتيح كتير وعمري ما فتحت باب.\nلما بتضغطوا عليا بيطلع صوت حلو.\nأنا إيه؟",a:["بيانو","اورج","اورغ","كيبورد"],h:["آلة موسيقية","أبيض وأسود"]},
+{id:"h-cloud",lv:"hard",ty:"riddle",t:"بمشي من غير رجلين، وببكي من غير عينين، وبغطّي الشمس.\nأنا إيه؟",a:["سحابه","سحابة","غيمه","غيمة","غيم"],h:["بتشوفوها في السما","لما تبكي بتشتي"]},
+{id:"h-towel",lv:"hard",ty:"riddle",t:"كل ما نشّفت بيا حاجة، أنا اللي بتبلّ.\nأنا إيه؟",a:["فوطه","فوطة","منشفه","منشفة","بشكير"],h:["بتنشّفوا بيها وشكم","بتتعلّق في الحمام"]},
+{id:"h-c1",lv:"hard",ty:"cipher",t:"كل حرف في الكلمة دي اتزحزح لقدّام 3 حروف في الأبجدية (بيلف من الآخر للأول). رجّعوه 3 لورا:\n\n"+shift("شباك",3)+"\n\n"+ALPH,a:["شباك"],h:["ارجعوا بكل حرف 3 حروف لورا","الكلمة ليها نور بيدخل منها"]},
+{id:"h-c2",lv:"hard",ty:"cipher",t:"كل حرف في الكلمة دي اتزحزح لقدّام 5 حروف في الأبجدية (بيلف من الآخر للأول). رجّعوه 5 لورا:\n\n"+shift("مطبخ",5)+"\n\n"+ALPH,a:["مطبخ"],h:["ارجعوا بكل حرف 5 حروف لورا","أوضة فيها أكل"]},
+{id:"h-dep",lv:"hard",ty:"cipher",dep:1,t:"",f:p=>{const k=p||10;return {t:"محتاجين الرقم السري اللي طلع من الكارت اللي قبل ده (لو الرقم 0 اعتبروه 10).\nكل حرف في الكلمة دي اتزحزح لقدّام بالرقم ده في الأبجدية (بيلف من الآخر للأول).\n\n"+shift("سجاد",k)+"\n\n"+ALPH,a:["سجاد"]}},h:["الرقم هو الرقم السري للكارت اللي قبله","ارجعوا بكل حرف بالرقم ده لورا"]},
+{id:"h-num",lv:"hard",ty:"cipher",t:"الأرقام دي حروف حسب ترتيبها في الأبجدية. فكّوها واكتبوا الكلمة:\n\n"+[..."كتاب"].map(c=>AB.indexOf(c)+1).join(" - ")+"\n\n"+ALPH,a:["كتاب"],h:["الرقم 1 هو حرف ا","الكلمة فيها صفحات"]},
+{id:"h-atb",lv:"hard",ty:"cipher",t:"الشفرة العكسية: أول حرف في الأبجدية بيتبدّل بآخر حرف، وتاني حرف بقبل الأخير، وهكذا. فكّوها:\n\n"+atb("كرسي")+"\n\n"+ALPH,a:["كرسي"],h:["ا يبقى ي، وب يبقى و","بتقعدوا عليه"]},
+{id:"h-ana",lv:"hard",ty:"word",t:"رتّبوا الحروف دي تطلع حاجة بتنضّفوا بيها أسنانكم:\n\nا   ش   ر   ه   ف",a:["فرشاه","فرشاة"],h:["الكلمة بتبدأ بحرف ف","فرشة الـ..."]},
+{id:"h-obj1",lv:"hard",ty:"obj",t:"",f:()=>({t:"الباحثة تعدّ كراسي السفرة، والحاسبة تعدّ مخدات الكنبة.\nاضربوا الكراسي في 2 واطرحوا منها المخدات.\nإجابتكم رقم.",a:[String(cfg.C*2-cfg.K)]}),a:[],h:["عدّوا الكراسي حوالين السفرة بس","الكراسي × 2 ثم − المخدات"]},
+{id:"h-obj2",lv:"hard",ty:"obj",t:"",f:()=>({t:"عدّوا شبابيك الصالة واضربوا العدد في 3، وبعدين ضيفوا عليه عدد أبواب البيت كلها.\nإجابتكم رقم.",a:[String(cfg.W*3+cfg.D)]}),a:[],h:["شبابيك الصالة بس","الشبابيك × 3 + الأبواب"]},
+{id:"h-m1",lv:"hard",ty:"count",t:"اجمعوا: عدد أيام الأسبوع + عدد أصابع إيد واحدة + عدد أضلاع المربع.\nإجابتكم رقم.",a:["16"],h:["7 + 5 + ؟","المربع ضلوعه 4"]},
+{id:"h-seq",lv:"hard",ty:"count",t:"كمّلوا السلسلة:\n\n2 - 4 - 8 - 16 - ؟\n\nإجابتكم رقم.",a:["32"],h:["كل رقم ضعف اللي قبله","16 × 2"]},
+{id:"h-m2",lv:"hard",ty:"count",t:"فيه رقم لو ضربتوه في 3 وطرحتوا 4 يطلع 23.\nإيه الرقم؟",a:["9"],h:["23 + 4 = ؟","اقسموا على 3"]},
+{id:"h-elise",lv:"hard",ty:"song",t:"🎵 افتحوا الموقع واضغطوا شغّل الأغنية.\nمقطوعة كلاسيكية مشهورة جدًا لبيتهوفن. اكتبوا اسمها.",a:["للاليز","الياليز","فورإليز","فوراليز","furelise","الىاليز","الي اليز"],mel:"elise",h:["الاسم فيه اسم بنت","بيبدأ بـ 'للـ' أو 'فور'"]},
+{id:"h-ode",lv:"hard",ty:"song",t:"🎵 اضغطوا شغّل الأغنية.\nلحن مشهور لبيتهوفن برضه، اسمه بيتكلم عن إحساس حلو. اكتبوا اسمه (بالإنجليزي أو العربي).",a:["نشيدالفرح","نشيدالبهجه","نشيد الفرح","odetojoy","اودتوجوي","اودتوجوى"],mel:"ode",h:["الاسم 'نشيد ...'","بالإنجليزي: Ode to ..."]},
+{id:"h-twinkle",lv:"hard",ty:"song",t:"🎵 اضغطوا شغّل الأغنية.\nأغنية أطفال مشهورة جدًا عن حاجة بتلمع في السما بالليل. اكتبوا اسمها.",a:["twinkletwinklelittlestar","twinkletwinkle","twinkle","نجمهنجمه","نجمه","نجمه صغيره","توينكل","توينكلتوينكل"],mel:"twinkle",h:["بتلمع بالليل","Twinkle ..."]},
+{id:"h-jingle",lv:"hard",ty:"song",t:"🎵 اضغطوا شغّل الأغنية.\nأغنية الكريسماس المشهورة اللي فيها أجراس. اكتبوا اسمها (بالإنجليزي أو العربي).",a:["jinglebells","جينجلبيلز","جنجلبيلز","jingle","جينجل"],mel:"jingle",h:["فيها كلمة أجراس بالإنجليزي","Jingle ..."]},
+{id:"h-sh1",lv:"hard",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة. اعرفوها واكتبوا اسمها.",a:["مقص"],svg:SCISS,h:["بتقصوا بيها ورق","اسمها 3 حروف، أولها م"]},
+{id:"h-sh2",lv:"hard",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة بتشربوا فيها الشاي. اعرفوها واكتبوا اسمها.",a:["كوب","كوباية","كباية","مج","فنجان","كاس"],svg:MUG,h:["بتتمسك من العروة","أول حرف: ك"]},
+{id:"h-sh3",lv:"hard",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة. اعرفوها واكتبوا اسمها.",a:["شمسيه","شمسية","مظله","مظلة","مضله"],svg:UMB,h:["بتفتحوها لما الدنيا تمطر","أول حرف: ش"]},
+{id:"h-mi1",lv:"hard",ty:"mirror",t:"الكلمة دي مكتوبة زي ما بتظهر في المراية. اقروها واكتبوا اللي شفتوه (ممكن تمسكوا الموبايل قدام مراية).",a:["خزنه","خزنة"],svg:MIR("خزنة"),h:["اقروها من اليمين لليسار بالعكس","بتخبّوا فيها الحاجات الغالية"]},
+{id:"h-mi2",lv:"hard",ty:"mirror",t:"الكلمة دي مكتوبة زي ما بتظهر في المراية. اقروها واكتبوا اللي شفتوه.",a:["ذهب"],svg:MIR("ذهب"),h:["اقروها بالمقلوب","معدن غالي لونه أصفر"]},
+{id:"h-w1",lv:"hard",ty:"word",t:"أول حرف من كل إجابة بيكوّن كلمة. اكتبوا الكلمة.\n١) فاكهة صيفي كبيرة، خضرا من برّه وحمرا من جوّه\n٢) بيطلع من البقرة وبنشربه\n٣) حبوب بيضا بنطبخها ونسوّيها مع الملوخية",a:["بحر"],h:["الحروف: ب، ح، ر","اقرأوها بالترتيب"]},
+{id:"h-w2",lv:"hard",ty:"word",t:"أول حرف من كل إجابة بيكوّن كلمة. اكتبوا الكلمة.\n١) حيوان مفترس مخطط\n٢) بنتحط في الفازة وريحته حلوة\n٣) حبيبات صغيرة بنلاقيها على الشاطئ",a:["نور"],h:["الحروف: ن، و، ر","اللي بيطلع من الشمس"]},
+{id:"h-g1",lv:"hard",ty:"silent",gate:"silent",t:"🤫 الفريق كله يسكت 30 ثانية من غير أي صوت. الموقع بيسمع (لو سمحتوا بالمايك).\nبعدها هتظهر كلمة سرية، اكتبوها.",reveal:"هدوء",a:["هدوء"],h:["مفيش حاجة تتكتب غير بعد الصمت","الكلمة معناها سكوت"]},
+{id:"h-g2",lv:"hard",ty:"silent",gate:"silent",t:"🤫 اسكتوا 30 ثانية كلكم. أي صوت بيرجّع العدّاد من الأول.\nبعدها هتظهر كلمة سرية، اكتبوها.",reveal:"سكون",a:["سكون"],h:["الكلمة لسه مظهرتش","معناها: مفيش حركة ولا صوت"]},
+{id:"h-g3",lv:"hard",ty:"camera",gate:"cam",t:"📸 صوّروا بالكاميرا العادية حاجة حمرا في البيت. لما تخلصوا دوسوا تأكيد وهتظهر كلمة سرية.",reveal:"عدسة",a:["عدسه","عدسة"],h:["اللي بتصوروا بيه","الكلمة بتتعلق بالكاميرا"]},
+{id:"h-g4",lv:"hard",ty:"camera",gate:"cam",t:"📸 صوّروا سيلفي جماعي للفريق كله ووشوشكم مرعبة. لما تخلصوا دوسوا تأكيد وهتظهر كلمة سرية.",reveal:"ابتسامه",a:["ابتسامه","ابتسامة"],h:["تحت الصورة المرعبة","عكس الخوف"]},
+{id:"h-g5",lv:"hard",ty:"act",gate:"act",t:"🎬 مثّلوا مشهد 10 ثواني: كلكم أبطال أفلام بتهربوا من وحش (من غير جري، واتأكدوا إن المكان واسع ومفيش حاجة هتتكسر). صوّروه بالموبايل. لما تخلصوا دوسوا تأكيد وهتظهر كلمة سرية.",reveal:"مسرح",a:["مسرح"],h:["المكان اللي بيتمثل فيه","م _ _ ح"]},
+{id:"h-ink",lv:"hard",ty:"ink",setup:"اكتب كلمة «ورقة» بشمعة بيضا أو قلم شمع أبيض على ورقة بيضا (اضغط جامد). مش محتاج أي حرارة.",t:"الورقة اللي لقيتوها شكلها فاضية، بس فيها كلمة مخفية بالشمع.\nلوّنوا فوقها بخفة بقلم رصاص أو ألوان مائية والكلمة هتظهر. اكتبوها.",a:["ورقه","ورقة"],h:["اضغطوا بالقلم بخفة","الكلمة هي الورقة نفسها"]},
+{id:"h-steam",lv:"hard",ty:"steam",sp:1,loc:{room:"الحمام",place:"على مراية الحمام (كلمة مكتوبة بصابونة ناشفة)",find:"على حاجة بتشوفوا نفسكم فيها في الحمام، وهتحتاجوا تنفخوا عليها"},setup:"اكتب كلمة «بخار» على مراية الحمام بصابونة ناشفة، وامسحها بورق ناشف لحد ما تختفي. بتظهر لما حد ينفخ عليها بنفَسه. مفيش ميّة سخنة ولا نار.",t:"فيه كلمة مخفية على المراية اللي لقيتوها. انفخوا عليها بنفَسكم وهتظهر. اكتبوها.",a:["بخار"],h:["قربوا وشكم من المراية وانفخوا","الكلمة بتتكوّن من المية السخنة"]},
+{id:"h-ice",lv:"hard",ty:"ice",sp:1,loc:{room:"المطبخ (الفريزر)",place:"كيس زيب مقفول جوا كوباية صغيرة فيها ميّة متجمدة في الفريزر",find:"في مكان ساقع ومتجمد، وهيحتاج صبر وإيدين دافية"},setup:"حطوا الكارت في كيس زيب مقفول جوا كوباية صغيرة فيها ميّة، وفرّزوها من امبارح. اللاعبين يدوّبوه بإيديهم بس، من غير ميّة سخنة.",t:"الكارت كان متجمد، وإنتوا دوّبتوه بإيديكم!\nلغز: أنا ميّة لما أكون دافي، وحجر لما أكون ساقع. أنا إيه؟",a:["تلج","ثلج","جليد"],h:["بتحطوه في العصير","أول حرف: ت"]},
+{id:"h-book1",lv:"hard",ty:"book",sp:1,loc:{room:"الصالة (الرف)",place:"جوا كتاب سميك لونه غامق على رف واطي",find:"جوا أسمك كتاب لونه غامق على رف قريب من الأرض"},t:"مبروك لقيتوا الكتاب!\nاللغز: عدد أصابع إيديكم الاتنين ناقص 1، واضربوه في 2.\nإجابتكم رقم.",a:["18"],h:["10 − 1 = ؟","اضربوا الناتج في 2"]},
+{id:"h-book2",lv:"hard",ty:"book",sp:1,loc:{room:"أوضة المذاكرة",place:"جوا كراسة قديمة على المكتب",find:"جوا أقدم كراسة على المكتب في أوضة المذاكرة"},t:"أنا بدأت فاضية وبقيت مليانة. فيّا سطور بس مفيش فيّا صوت. بتكتبوا فيّا.\nأنا إيه؟",a:["كراسه","كراسة","دفتر","كتاب","نوته"],h:["بتاعة المذاكرة","أول حرف: ك"]},
+{id:"h-table",lv:"hard",ty:"table",sp:1,loc:{room:"السفرة",place:"ملزوق بشريط تحت ترابيزة السفرة (من تحت، من غير تسلق)",find:"تحت حاجة بتاكلوا عليها: انزلوا على الأرض وبصوا من تحت"},t:"الكارت ده كان متخبي تحت الترابيزة!\nلغز: عدد أرجل القطة × 2 + 1.\nإجابتكم رقم.",a:["9"],h:["القطة ليها 4 أرجل","4 × 2 + 1"]},
+/* ===== easy ===== */
+{id:"e-comb",lv:"easy",ty:"riddle",t:"أنا ليا أسنان كتير، بس مبعضش.\nبتستخدموني الصبح قدام المراية.\nأنا إيه؟",a:["مشط"],h:["بتسرّحوا بيا شعركم","أول حرف: م"]},
+{id:"e-rev",lv:"easy",ty:"word",t:"الكلمة دي مكتوبة بالعكس:\n\nريرس\n\nاقرأوها من الآخر للأول.",a:["سرير"],h:["ابدأوا من الحرف الأخير","بتنام عليه"]},
+{id:"e-bday",lv:"easy",ty:"song",t:"🎵 اضغطوا شغّل الأغنية. أغنية عيد الميلاد المشهورة. اكتبوا اسمها.",a:["عيدميلاد","هابيبيرثداي","happybirthday","كلسنهوانتطيب","عيدميلادسعيد"],mel:"bday",h:["بتتغنّى في التورتة","عيد _ _ _ _ _"]},
+{id:"e-key",lv:"easy",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة. اعرفوها واكتبوا اسمها.",a:["مفتاح"],svg:KEY,h:["بتفتحوا بيه الباب","أول حرف: م"]},
+{id:"e-fridge",lv:"easy",ty:"riddle",t:"أنا ليا باب، وجوايا نور،\nوببقى ساقع وبحفظ الأكل.\nأنا إيه؟",a:["ثلاجه","تلاجه"],h:["موجودة في المطبخ","بتلاقوا فيها العصير"]},
+{id:"e-seq",lv:"easy",ty:"count",t:"كمّلوا السلسلة:\n\n2 - 4 - 6 - 8 - ؟\n\nإجابتكم رقم.",a:["10"],h:["كل مرة بنزيد 2","8 + 2"]},
+{id:"e-sun",lv:"easy",ty:"riddle",t:"بطلع الصبح وبدفّي الدنيا، وبختفي بالليل.\nأنا إيه؟",a:["شمس","الشمس"],h:["بتشوفوها في السما","أول حرف: ش"]},
+{id:"e-mug",lv:"easy",ty:"shadow",t:"الصورة السودا دي هي ظل حاجة بتشربوا فيها. اعرفوها واكتبوا اسمها.",a:["كوب","كوباية","كباية","مج","فنجان"],svg:MUG,h:["بتتمسك من العروة","أول حرف: ك"]},
+{id:"e-twinkle",lv:"easy",ty:"song",t:"🎵 اضغطوا شغّل الأغنية. أغنية أطفال عن نجمة صغيرة بتلمع. اكتبوا اسمها (بالإنجليزي أو العربي).",a:["twinkletwinklelittlestar","twinkletwinkle","twinkle","نجمهنجمه","نجمه","نجمه صغيره","توينكل"],mel:"twinkle",h:["Twinkle ...","بتلمع بالليل"]},
+{id:"e-ana",lv:"easy",ty:"word",t:"رتّبوا الحروف دي تطلع حاجة بتكتبوا بيها:\n\nم   ق   ل",a:["قلم"],h:["بتمسكوه في إيدكم","أول حرف: ق"]},
+{id:"e-m",lv:"easy",ty:"count",t:"5 + 4 = ؟\nإجابتكم رقم.",a:["9"],h:["5 وبعدين 4 تانيين","اعدّوا على صوابعكم"]}
+];
+
+BANK.push(
+{id:"h-n1",lv:"hard",ty:"count",t:"تلات إخوات معاهم حلويات، كل واحدة عدد مختلف. مجموعهم 13.\nالكبرى معاها ضعف الصغرى، والوسطى معاها 4.\nكام حلوة مع الكبرى؟",a:["6"],h:["الصغرى = س، الكبرى = 2س","س + 2س + 4 = 13"]},
+{id:"h-n2",lv:"hard",ty:"count",t:"كمّلوا السلسلة:\n\n1 - 1 - 2 - 3 - 5 - 8 - ؟\n\nإجابتكم رقم.",a:["13"],h:["كل رقم هو مجموع اللي قبله بواحد","5 + 8 = ؟"]},
+{id:"h-n3",lv:"hard",ty:"count",t:"كمّلوا السلسلة:\n\n1 - 4 - 9 - 16 - 25 - ؟\n\nإجابتكم رقم.",a:["36"],h:["كل رقم هو رقم مضروب في نفسه","6 × 6"]},
+{id:"h-n4",lv:"hard",ty:"count",t:"فيه رقم لو قسمتوه على 2 وزودتوا عليه 7 يطلع 12.\nإيه الرقم؟",a:["10"],h:["12 − 7 = ؟","وبعدين ضاعفوه"]},
+{id:"h-bottle",lv:"hard",ty:"riddle",t:"ليّا رقبة وملييش راس، وليّا جسم وملييش إيد.\nبتحطوا فيّا ميّة أو عصير.\nأنا إيه؟",a:["زجاجه","قزازه","ازازه","زجاجة","قزازة","إزازة","ازازة","ازاز"],h:["بتلاقوها في التلاجة","أول حرف: ق أو ز"]},
+{id:"h-clock",lv:"hard",ty:"riddle",t:"ليّا إيدين ومفيش عندي رجلين، بمشي بالنهار والليل ومبيتعبش.\nأنا إيه؟",a:["ساعه","ساعة","الساعه","الساعة"],h:["بتقولكم الوقت","معلّقة على الحيطة"]},
+{id:"h-c3",lv:"hard",ty:"cipher",t:"كل حرف في الكلمة دي اتزحزح لقدّام 4 حروف في الأبجدية (بيلف من الآخر للأول). رجّعوه 4 لورا:\n\n"+shift("كنز",4)+"\n\n"+ALPH,a:["كنز"],h:["ارجعوا بكل حرف 4 حروف لورا","اللي بندوّر عليه في اللعبة دي"]}
+);
+// ===== سلسلة ألغاز مترابطة جديدة (تُضاف بجانب بنك الألغاز القديم) =====
+BANK.push(
+ {id:"chain-1",lv:"hard",ty:"riddle",chain:true,order:1,t:"🧠 المرحلة 1 من السلسلة\nعدد صحيح من 1 إلى 9. إذا ضربناه في نفسه ثم طرحنا 6 كان الناتج 19.\nما العدد؟ احتفظوا برقمه السري؛ اللغز التالي مبني عليه.",a:["5"],h:["أضيفوا 6 إلى 19 أولًا.","ابحثوا عن عدد مربعه 25."]},
+ {id:"chain-2",lv:"hard",ty:"count",chain:true,order:2,dep:1,f:n=>({t:"🔗 المرحلة 2 — استخدموا الرقم السري للمرحلة السابقة ("+n+").\nابدؤوا بالعدد "+n+"، ثم احسبوا: 2×العدد + 1، ثم 3×العدد + 2، ثم 4×العدد + 3.\nما الحد التالي حسب النمط؟\nإجابتكم رقم.",a:[String(5*n+4)]}),a:[],h:["معامل العدد يزيد 1 كل مرة، والعدد المضاف يزيد 1 أيضًا.","الحد التالي = 5 × الرقم السابق + 4."]},
+ {id:"chain-3",lv:"hard",ty:"cipher",chain:true,order:3,dep:1,f:n=>({t:"🔐 المرحلة 3 — الرقم السري السابق هو "+n+".\nاحسبوا: (الرقم السابق + 1)² − 20.\nاكتبوا الناتج كاملًا، وليس آخر رقم فقط.",a:[String((n+1)*(n+1)-20)]}),a:[],h:["زودوا الرقم السابق 1، ثم اضربوا الناتج في نفسه.","اطرحوا 20 في النهاية."]}
+);
+
+function norm(s){
+ s=String(s).replace(/[\u064B-\u065F\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+  .replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g,"").toLowerCase();
+ if(s.startsWith("ال")&&s.length>3)s=s.slice(2);return s;
+}
+function digitOf(a){const n=norm(a);if(/^\d+$/.test(n))return parseInt(n,10)%10;let s=0;[...n].forEach((c,i)=>{s+=c.codePointAt(0)*(i+3)});return s%10}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- sound ---------- */
+let ac=null,mOn=true,mt=null,drone=null,playing=false;
+function ctx(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ac=new A()}if(ac.state=="suspended")ac.resume();return ac}
+function tone(f,d,type,v,delay){const a=ctx();if(!a)return;const t=a.currentTime+(delay||0),o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.15,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function cue(k){if(!mOn)return;({ok:()=>[523,659,784].forEach((f,i)=>tone(f,.25,"triangle",.18,i*.1)),bad:()=>{tone(150,.35,"sawtooth",.12);tone(140,.35,"square",.06,.05)},hint:()=>{tone(400,.2,"sine",.15);tone(300,.3,"sine",.15,.15)},bonus:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.2,"square",.08,i*.08)),win:()=>[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.35,"triangle",.2,i*.14)),end:()=>[300,250,200,150].forEach((f,i)=>tone(f,.5,"sawtooth",.12,i*.3))}[k]||(()=>{}))()}
+function duck(on){playing=on;if(drone)drone.g.gain.value=on?0:.05}
+function startMusic(){stopMusic();const a=ctx();if(!a||!mOn)return;
+ const g=a.createGain();g.gain.value=.05;g.connect(a.destination);
+ const o1=a.createOscillator(),o2=a.createOscillator();o1.type="sawtooth";o2.type="sawtooth";o1.frequency.value=55;o2.frequency.value=58.3;
+ const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=180;o1.connect(f);o2.connect(f);f.connect(g);o1.start();o2.start();drone={o1,o2,g};
+ const beat=()=>{if(!mOn||!drone)return;if(!playing){tone(60,.18,"sine",.35);tone(60,.18,"sine",.25,.22)}
+  mt=setTimeout(beat,remain()<=300?550:1100)};beat()}
+function stopMusic(){clearTimeout(mt);if(drone){try{drone.o1.stop();drone.o2.stop()}catch(e){}drone=null}}
+function playMel(m){if(!ctx())return;let t=0,tot=0;duck(true);MEL[m].forEach(([f,d])=>{tone(f,d*1.1,"triangle",.3,t);t+=d;tot=t});setTimeout(()=>duck(false),tot*1000+400)}
+
+
+const R=id=>document.getElementById(id),BAD=/^(h-ink|h-steam|h-ice|h-book1|h-book2|h-table|h-obj1|h-obj2|h-g\d)$/;
+let N=5,seat=1,PZ=[],S=[],HN=[],pen=0,t0=0,tk=null;
+const NET={code:"",pid:"",host:false,on:false,meta:null,players:{},seen:[],poll:null,busy:false,started:false,err:""};
+const FSBASE="https://firestore.googleapis.com/v1/projects/"+FIREBASE_CONFIG.projectId+"/databases/(default)/documents";
+NET.tournamentCode="";NET.teamId="";NET.teamName="";NET.tournamentSeed=0;NET.standings=[];
+function remain(){return Math.max(0,Math.floor((Date.now()-t0)/1000)+pen)}
+function pid(){let x=sessionStorage.getItem("escape_pid");if(!x){x=Math.random().toString(36).slice(2,12);sessionStorage.setItem("escape_pid",x)}return x}
+function fsUrl(path){const q=path.indexOf("?");const resource=q<0?path:path.slice(0,q);const params=q<0?"":path.slice(q+1);return FSBASE+resource+"?"+(params?params+"&":"")+"key="+encodeURIComponent(FIREBASE_CONFIG.apiKey)}
+async function fsGet(path){const r=await fetch(fsUrl(path));if(r.status===404)return null;if(!r.ok)throw Error("Firestore "+r.status);return r.json()}
+async function fsPut(path,obj){const r=await fetch(fsUrl(path),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{j:{stringValue:JSON.stringify(obj)}}})});if(!r.ok)throw Error("Firestore "+r.status+" — راجع صلاحيات قاعدة البيانات");return r.json()}
+function fsDecode(d){try{return JSON.parse(d.fields.j.stringValue)}catch(_){return null}}
+const tournamentPath=code=>"/escapeTournaments/"+code;
+const teamPath=()=>tournamentPath(NET.tournamentCode)+"/teams/"+NET.teamId;
+function newCode(len=6){const min=10**(len-1),max=10**len;return String(min+Math.floor(Math.random()*(max-min)))}
+async function createTournament(){
+ try{const code=newCode(6),name=(R("teamName").value.trim()||"الفريق الأول").slice(0,24);N=Math.min(5,Math.max(2,+R("np").value||3));seat=1;NET.code=newCode(4);NET.pid=pid();NET.host=true;NET.on=true;NET.started=false;NET.seen=[];NET.players={};NET.tournamentCode=code;NET.teamId=NET.pid;NET.teamName=name;NET.tournamentSeed=100000+Math.floor(Math.random()*900000);
+ const tour={code,status:"registration",seed:NET.tournamentSeed,createdAt:Date.now(),createdBy:NET.pid,teamsCount:0,version:1};await fsPut(tournamentPath(code),tour);await createTournamentTeam(name);R("tStatus").textContent="تم إنشاء البطولة. كود البطولة: "+code+" — كود غرفة فريقك: "+NET.code;show("sLobby");renderLobby();startPolling();
+ }catch(e){R("tStatus").textContent="تعذر إنشاء البطولة: "+e.message;NET.on=false}
+}
+async function joinTournament(){
+ try{const code=String(R("tCode").value).trim();if(!/^\d{6}$/.test(code))throw Error("اكتب كود بطولة من 6 أرقام");const tour=await fsGet(tournamentPath(code));if(!tour)throw Error("البطولة غير موجودة");const data=fsDecode(tour);if(data?.status!=="registration")throw Error("البطولة بدأت بالفعل ولا تقبل فرقًا جديدة");const name=(R("teamName").value.trim()||"فريق جديد").slice(0,24);N=Math.min(5,Math.max(2,+R("np").value||3));seat=1;NET.code=newCode(4);NET.pid=pid();NET.host=true;NET.on=true;NET.started=false;NET.seen=[];NET.players={};NET.tournamentCode=code;NET.teamId=NET.pid;NET.teamName=name;NET.tournamentSeed=Number(data.seed)||100000+Math.floor(Math.random()*900000);await createTournamentTeam(name);R("tStatus").textContent="انضم فريقك للبطولة. كود البطولة: "+code+" — كود غرفة الفريق: "+NET.code;show("sLobby");renderLobby();startPolling();
+ }catch(e){R("tStatus").textContent="تعذر الانضمام للبطولة: "+e.message;NET.on=false}
+}
+async function createTournamentTeam(name){
+ const seed=Number(NET.tournamentSeed)||+NET.code;const meta={code:NET.code,count:N,seed,status:"lobby",startAt:0,createdAt:Date.now(),host:NET.pid,tournamentCode:NET.tournamentCode,teamId:NET.teamId,teamName:name};
+ NET.meta=meta;await fsPut(roomPath(),meta);await putPlayer();await fsPut(teamPath(),{teamId:NET.teamId,name,roomCode:NET.code,count:N,createdAt:Date.now(),status:"waiting",score:0,solved:0,hints:0,mistakes:0,elapsed:0});
+}
+async function refreshStandings(){if(!NET.tournamentCode)return;try{const d=await fsGet(tournamentPath(NET.tournamentCode)+"/teams?pageSize=100");NET.standings=(d?.documents||[]).map(x=>fsDecode(x)).filter(Boolean).sort((a,b)=>(b.score||0)-(a.score||0)||((a.elapsed||999999)-(b.elapsed||999999)));renderStandings()}catch(e){NET.err=e.message}}
+function renderStandings(){const html=NET.standings.map((t,i)=>"<div class='standrow'><span>"+(i+1)+". "+esc(t.name||"فريق")+"</span><span>"+(t.score||0)+" نقطة · "+(t.status==="finished"?fmt(t.elapsed||0):t.status==="running"?"يلعب الآن":"ينتظر")+"</span></div>").join("")||"<div class='note'>لا توجد فرق بعد.</div>";if(R("standingsRows"))R("standingsRows").innerHTML=html;if(R("gameStandingsRows"))R("gameStandingsRows").innerHTML=html;if(R("finalStandingsRows"))R("finalStandingsRows").innerHTML=html;if(R("finalTournament"))R("finalTournament").classList.toggle("hide",!NET.tournamentCode);if(R("standings"))R("standings").classList.toggle("hide",!NET.tournamentCode);if(R("gameStandings"))R("gameStandings").classList.toggle("hide",!NET.tournamentCode)}
+async function syncTeamStats(status){if(!NET.tournamentCode||!NET.teamId)return;try{const solved=PZ.filter((p,i)=>S[i]).length,hints=HN.reduce((a,b)=>a+(b||0),0),mistakes=Math.floor(pen/60)-hints*3;const score=Math.max(0,solved*100-hints*20-Math.max(0,mistakes)*10);const old=(await fsGet(teamPath()));const t=old?fsDecode(old):{};await fsPut(teamPath(),{...t,teamId:NET.teamId,name:NET.teamName||t.name,roomCode:NET.code,count:N,solved,hints,mistakes:Math.max(0,mistakes),score,status:status||((NET.started)?"running":"waiting"),elapsed:NET.started?remain():0,updatedAt:Date.now()});await refreshStandings()}catch(e){NET.err=e.message}}
+const roomPath=()=>"/escapeRooms/"+NET.code;
+async function roomMeta(){const d=await fsGet(roomPath());return d?fsDecode(d):null}
+async function putPlayer(){const obj={id:NET.pid,name:R("pname").value.trim().slice(0,18)||"لاعب",seat,count:N,at:Date.now()};await fsPut(roomPath()+"/players/"+NET.pid,obj);NET.lastBeat=Date.now();try{sessionStorage.setItem("escape_session",JSON.stringify({code:NET.code,seat,count:N,name:obj.name,tournamentCode:NET.tournamentCode,teamId:NET.teamId,teamName:NET.teamName,tournamentSeed:NET.tournamentSeed,host:NET.host}))}catch(e){}}
+async function getPlayers(){const d=await fsGet(roomPath()+"/players?pageSize=50");const out={},now=Date.now();(d?.documents||[]).forEach(x=>{const q=fsDecode(x);if(q&&now-(q.at||0)<20000)out[q.id]=q});return out}
+async function sendEvent(type,data={}){const id=NET.pid+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,6);await fsPut(roomPath()+"/events/"+id,{id,type,data,by:NET.pid,at:Date.now()});NET.seen.push(id)}
+async function getEvents(){const d=await fsGet(roomPath()+"/events?pageSize=300");return(d?.documents||[]).map(x=>fsDecode(x)).filter(Boolean).sort((a,b)=>a.at-b.at)}
+function applyEvent(e){if(!e||NET.seen.includes(e.id))return;NET.seen.push(e.id);if(NET.seen.length>600)NET.seen=NET.seen.slice(-400);const d=e.data||{};
+ if(e.type==="solved"){S[d.i]=1;PZ[d.i].d=d.d}
+ if(e.type==="hint"){HN[d.i]=Math.max(HN[d.i]||0,d.n||0);pen+=d.delta||0}
+ if(e.type==="penalty"){pen+=d.delta||0}
+ if(e.type==="won"){finishGame(d.elapsed||remain(),false)}
+ if(e.type==="start"&&d.startAt&&!NET.started){NET.started=true;PZ=build(+NET.meta.seed);begin(d.startAt)}
+ if(e.type==="reset"){NET.started=false;}
+}
+async function pollRoom(){if(!NET.on||NET.busy)return;NET.busy=true;try{if(Date.now()-(NET.lastBeat||0)>5000)await putPlayer();NET.players=await getPlayers();const m=await roomMeta();if(m)NET.meta=m;
+ if(R("sLobby")&&!R("sLobby").classList.contains("hide")){renderLobby()}
+ if(NET.meta?.startAt&&!NET.started){NET.started=true;PZ=build(+NET.meta.seed);begin(NET.meta.startAt)}
+ if(NET.started){const ev=await getEvents();let changed=false;for(const e of ev){if(!NET.seen.includes(e.id)){applyEvent(e);changed=true}}if(changed){codes();draw();updateTimerUI();syncTeamStats("running")}}if(NET.tournamentCode)await refreshStandings()
+ }catch(e){NET.err=e.message;const m=R("netmsg");if(m)m.textContent=NET.err;const n=R("netstatus"),g=R("gameNetStatus");if(n)n.textContent="الاتصال انقطع — جارٍ إعادة المحاولة";if(g)g.textContent="الاتصال انقطع — جارٍ إعادة المحاولة"}finally{NET.busy=false}}
+function startPolling(){clearInterval(NET.poll);NET.poll=setInterval(pollRoom,1200);pollRoom()}
+function renderLobby(){R("roomCode").textContent=NET.code;const a=Object.values(NET.players).sort((x,y)=>x.seat-y.seat);R("roomPlayers").innerHTML="<h3>اللاعبون ("+a.length+" / "+N+")</h3>"+a.map(x=>"<div class='roles'>"+esc(x.name)+" — اللاعب "+x.seat+(x.id===NET.pid?" (أنت)":"")+"</div>").join("");R("hostStart").style.display=NET.host?"block":"none";R("hostStart").disabled=a.length<2||a.length!==N;R("lobbyMsg").textContent=a.length<N?"مستنيين باقي اللاعبين. لازم كل المقاعد تتملأ قبل البداية.":"كل اللاعبين جاهزين.";const ti=R("teamInfo");if(NET.tournamentCode){ti.classList.remove("hide");ti.innerHTML="🏆 الفريق: <b>"+esc(NET.teamName||NET.meta?.teamName||"فريق")+"</b> · كود البطولة: <b>"+NET.tournamentCode+"</b><br>شارك كود الغرفة <b dir='ltr'>"+NET.code+"</b> مع أعضاء فريقك.";refreshStandings()}else ti.classList.add("hide")}
+function leaveRoom(){NET.on=false;NET.started=false;clearInterval(NET.poll);NET.code="";NET.players={};NET.tournamentCode="";NET.teamId="";NET.teamName="";try{sessionStorage.removeItem("escape_session")}catch(e){}show("s1")}
+async function createRoom(){try{N=Math.min(5,Math.max(2,+R("np").value||5));seat=+R("seat").value||1;NET.code=String(1000+Math.floor(Math.random()*9000));NET.pid=pid();NET.host=true;NET.on=true;NET.started=false;NET.seen=[];NET.players={};const name=R("pname").value.trim()||"لاعب";const meta={code:NET.code,count:N,seed:+NET.code,status:"lobby",startAt:0,createdAt:Date.now(),host:NET.pid};NET.meta=meta;await fsPut(roomPath(),meta);await putPlayer();show("sLobby");renderLobby();startPolling()}catch(e){NET.err=e.message;R("netmsg").textContent="تعذر إنشاء الغرفة: "+e.message}}
+async function joinRoom(){try{NET.code=String(R("cd").value).trim();if(!/^\d{4}$/.test(NET.code))throw Error("اكتب كودًا من 4 أرقام");N=Math.min(5,Math.max(2,+R("np").value||5));seat=+R("seat").value||1;NET.pid=pid();NET.host=false;NET.seen=[];const m=await roomMeta();if(!m)throw Error("الغرفة غير موجودة");if(m.count!==N)throw Error("عدد اللاعبين في الغرفة هو "+m.count+"؛ اختار نفس العدد");const pl=await getPlayers();if(Object.values(pl).some(x=>x.seat===seat&&x.id!==NET.pid))throw Error("رقم اللاعب ده محجوز. اختار رقمًا تانيًا");if(Object.keys(pl).length>=N&&!pl[NET.pid])throw Error("الغرفة مكتملة");NET.meta=m;NET.tournamentCode=m.tournamentCode||NET.tournamentCode||"";NET.teamId=m.teamId||NET.teamId||"";NET.teamName=m.teamName||NET.teamName||"";NET.on=true;NET.started=!!m.startAt;await putPlayer();show("sLobby");renderLobby();if(m.startAt){NET.started=true;PZ=build(+m.seed);begin(m.startAt)}startPolling()}catch(e){NET.err=e.message;R("netmsg").textContent="تعذر الانضمام: "+e.message}}
+async function hostStart(){try{const pl=await getPlayers();if(Object.keys(pl).length!==N)throw Error("لازم كل المقاعد تكون ممتلئة");const startAt=Date.now()+3500;await fsPut(roomPath(),{...NET.meta,status:"started",startAt});NET.meta={...NET.meta,status:"started",startAt};await sendEvent("start",{startAt});NET.started=true;PZ=build(+NET.meta.seed);begin(startAt);syncTeamStats("running")}catch(e){R("lobbyMsg").textContent=e.message}}
+function updateTimerUI(){if(!tk)return;const e=remain();R("timer").textContent=fmt(e);R("timer").classList.toggle("low",e>2700)}
+function finishGame(elapsed,send=true){if(send&&NET.on)sendEvent("won",{elapsed});if(NET.tournamentCode){syncTeamStats("finished");refreshStandings()}clearInterval(tk);R("wt").textContent=fmt(elapsed);R("wd").textContent="كود الغرفة: "+(NET.code||R("cd").value);cue("win");boom();show("s4")}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function show(id){["s1","s2","s3","s4","sLobby"].forEach(x=>R(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(c){
+ const r=rng(c),chain=BANK.filter(p=>p.chain).sort((a,b)=>a.order-b.order);
+ const out=chain.slice(0,3),ty={};out.forEach(p=>ty[p.ty]=1);
+ const pool=BANK.filter(p=>p.lv=="hard"&&!p.chain&&!BAD.test(p.id));
+ const shuffled=pool.map(p=>[r(),p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ // اسحب لغزين قديمين عشوائيًا دون حجب أي نوع قديم بسبب أنواع السلسلة الجديدة.
+ shuffled.slice(0,2).forEach(p=>out.push(p));
+ return out;
+}
+function build(c){return pick(c).map((p,i)=>{const o=Object.assign({},p);if(p.f)Object.assign(o,p.f(1));o.d=digitOf(o.a[0]);o.who=i%N+1;return o})}
+function seats(){N=Math.min(5,Math.max(2,+R("np").value||5));R("seat").innerHTML=Array.from({length:N},(_,i)=>"<option value='"+(i+1)+"'>أنا لاعب رقم "+(i+1)+"</option>").join("")}
+function codes(){R("cs").innerHTML=PZ.map((p,i)=>"<span class='"+(S[i]?"open":"")+"'>"+(S[i]?p.d:"؟")+"</span>").join("")}
+function chk(i){
+ const p=PZ[i],f=R("f"+i),v=norm(R("a"+i).value);if(!v||S[i])return;
+ if(p.dep&&!/^\d$/.test(R("pv"+i).value)){f.textContent="اكتبوا الرقم السري الأول";f.className="msg bad";return}
+ const dynamic=p.dep&&p.f?p.f(+R("pv"+i).value):null;
+ const answers=dynamic&&Array.isArray(dynamic.a)?dynamic.a:p.a;
+ const matched=answers.find(x=>norm(x)===v);
+ if(matched!==undefined){p.d=digitOf(matched);S[i]=1;f.textContent="صح! 🎉 الرقم السري: "+p.d+". قولوه بصوت عالي 📢";f.className="msg ok";R("a"+i).disabled=true;R("c"+i).disabled=true;cue("ok");codes();if(NET.on)sendEvent("solved",{i,d:p.d});syncTeamStats("running")}
+ else{pen+=60;f.textContent="مش دي، فكّروا تاني 🤔 (-1 دقيقة)";f.className="msg bad";if(NET.on)sendEvent("penalty",{delta:60});syncTeamStats("running");cue("bad")}
+}
+function draw(){
+ const box=R("mine");box.innerHTML="";
+ PZ.forEach((p,i)=>{
+  if(p.who!=seat)return;
+  const c=document.createElement("div");c.className="card";
+  c.innerHTML="<h2>🧩 لغزك رقم "+(i+1)+" ("+esc(TY[p.ty]||"لغز")+")</h2>"+(p.dep?"<div class='hint'>اللغز ده محتاج الرقم السري للغز "+i+" من اللاعب اللي حلّه. اسألوه واكتبوه (من 0 إلى 9):</div><input type='number' id='pv"+i+"' min='0' max='9' inputmode='numeric'>":"")+(p.svg?"<div class='svgbox'>"+p.svg+"</div>":"")+(p.mel?"<button class='big sec' id='pl"+i+"'>▶ شغّل الأغنية 🎵</button>":"")+"<div class='puz' id='tx"+i+"'></div><input type='text' id='a"+i+"' placeholder='اكتبوا الإجابة' autocomplete='off'><div class='msg' id='f"+i+"'></div><div class='row'><button id='c"+i+"'>تأكيد ✅</button><button class='sec' id='h"+i+"'>تلميح (-3 د) 💡</button></div><div id='hs"+i+"'></div>";
+  box.appendChild(c);
+  if(S[i]){R("a"+i).disabled=true;R("c"+i).disabled=true;R("f"+i).textContent="تم حل اللغز — الرقم السري: "+p.d;R("f"+i).className="msg ok"}
+  if(HN[i]){R("hs"+i).innerHTML=p.h.slice(0,HN[i]).map(x=>"<div class='hint'>💡 "+esc(x)+"</div>").join("");if(HN[i]>=Math.min(2,p.h.length))R("h"+i).disabled=true}
+  R("tx"+i).textContent=p.dep?"اكتبوا الرقم السري فوق عشان اللغز يظهر":p.t;
+  if(p.dep)R("pv"+i).oninput=e=>{const v=e.target.value;if(/^\d$/.test(v)){R("tx"+i).textContent=p.f(+v).t}};
+  R("c"+i).onclick=()=>chk(i);R("a"+i).onkeydown=e=>{if(e.key==="Enter")chk(i)};
+  R("h"+i).onclick=()=>{if(p.dep&&!/^\d$/.test(R("pv"+i).value))return;if(HN[i]>=Math.min(2,p.h.length)||S[i])return;pen+=180;R("hs"+i).innerHTML+="<div class='hint'>💡 "+esc(p.h[HN[i]++])+"</div>";if(NET.on)sendEvent("hint",{i,n:HN[i],delta:180});syncTeamStats("running");cue("hint")};
+  if(p.mel)R("pl"+i).onclick=()=>playMel(p.mel);
+ });
+ if(!box.children.length)box.innerHTML="<div class='card note'>مفيش لغز معاك في العدد ده. ساعدوا الباقي 🙂</div>";
+}
+function begin(startAt){
+ S=[];HN=[];pen=0;t0=startAt||Date.now();clearInterval(tk);codes();draw();show("s3");
+ tk=setInterval(()=>{const e=Math.floor((Date.now()-t0)/1000)+pen;R("timer").textContent=fmt(e);R("timer").classList.toggle("low",e>2700);R("tmsg").textContent=e>2700?"عدّى 45 دقيقة، كمّلوا!":""},250);
+}
+function boom(){const e=["🎉","✨","🏆","🔑","⭐"];for(let i=0;i<40;i++){const s=document.createElement("span");s.textContent=e[i%5];s.style.cssText="position:fixed;top:-30px;left:"+(Math.random()*100)+"vw;font-size:"+(18+Math.random()*20)+"px;z-index:99;pointer-events:none;animation:fall "+(2+Math.random()*2)+"s linear forwards";document.body.appendChild(s);setTimeout(()=>s.remove(),4500)}}
+R("bn").onclick=()=>{R("cd").value=1000+Math.floor(Math.random()*9000)};
+R("createOnline").onclick=createRoom;R("joinOnline").onclick=joinRoom;R("hostStart").onclick=hostStart;R("leaveRoom").onclick=leaveRoom;
+R("np").oninput=seats;seats();
+R("go").onclick=()=>{
+ const c=R("cd").value;if(!/^\d{4}$/.test(c)){R("e1").textContent="الكود لازم 4 أرقام";return}
+ seat=+R("seat").value||1;PZ=build(+c);
+ const mine=PZ.map((p,i)=>p.who==seat?(i+1):0).filter(Boolean);
+ R("rd").innerHTML="كود اللعبة <b>"+c+"</b> · عددكم <b>"+N+"</b><br>إنت لاعب رقم <b>"+seat+"</b><br>ألغازك: <b>"+(mine.join(" و ")||"مفيش")+"</b><br><span class='note'>اتأكدوا إن الكل كاتب نفس الكود والعدد، وبعدين دوسوا ابدأ في نفس اللحظة.</span>";
+ R("st").disabled=false;R("st").textContent="ابدأوا كلكم مع بعض 🚀";show("s2");
+};
+R("st").onclick=()=>{ctx();const b=R("st");b.disabled=true;let n=3;b.textContent=n;const iv=setInterval(()=>{n--;if(n>0){b.textContent=n;tone(440,.15,"square",.12)}else{clearInterval(iv);tone(880,.3,"square",.12);begin()}},1000)};
+R("bf").onclick=()=>{
+ if(norm(R("fin").value)===PZ.map(p=>p.d).join("")){const e=remain();finishGame(e,true)}
+ else{pen+=60;if(NET.on)sendEvent("penalty",{delta:60});syncTeamStats("running");R("ff").textContent="الكود غلط (-1 دقيقة). راجعوا الأرقام وترتيبها";R("ff").className="msg bad";cue("bad")}
+};
+R("again").onclick=()=>{leaveRoom();R("cd").value="";R("fin").value="";R("ff").textContent="";show("s1")};
+R("createTournament").onclick=createTournament;R("joinTournament").onclick=joinTournament;
+window.addEventListener("online",()=>{if(NET.on){NET.err="";const n=R("netstatus"),g=R("gameNetStatus");if(n)n.textContent="عاد الاتصال — جارٍ المزامنة";if(g)g.textContent="عاد الاتصال — جارٍ المزامنة";pollRoom()}});
+window.addEventListener("offline",()=>{if(NET.on){const m=R("netmsg"),n=R("netstatus"),g=R("gameNetStatus");if(m)m.textContent="الاتصال انقطع مؤقتًا. هنحاول نرجع تلقائيًا عند عودة الإنترنت.";if(n)n.textContent="غير متصل — سيتم استئناف المزامنة تلقائيًا";if(g)g.textContent="غير متصل — سيتم استئناف المزامنة تلقائيًا"}});
+async function restoreSession(){try{const v=JSON.parse(sessionStorage.getItem("escape_session")||"null");if(!v||!v.code)return;R("pname").value=v.name||"لاعب";R("cd").value=v.code;R("np").value=v.count||3;seats();R("seat").value=String(v.seat||1);NET.tournamentCode=v.tournamentCode||"";NET.teamId=v.teamId||"";NET.teamName=v.teamName||"";NET.tournamentSeed=Number(v.tournamentSeed)||0;await joinRoom();NET.host=!!v.host;if(NET.host&&R("hostStart"))R("hostStart").style.display="block"}catch(e){const m=R("netmsg");if(m)m.textContent="تعذر استعادة الاتصال تلقائيًا. استخدم كود الغرفة للانضمام مجددًا."}}
+setTimeout(restoreSession,900);
+
+</script></body></html>
